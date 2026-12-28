@@ -9,3 +9,27 @@ body {
   background-color: #f4f6fb;
   color: #172033;
 }
+@media (max-width: 768px) {
+  div:has(> aside) {
+    flex-direction: column !important;
+  }
+  aside {
+    width: auto !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    padding: 14px !important;
+  }
+  aside h2, aside p {
+    margin: 0 !important;
+  }
+  aside > div {
+    display: none !important;
+  }
+  main {
+    padding: 16px !important;
+  }
+  main [style*="repeat(4"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
