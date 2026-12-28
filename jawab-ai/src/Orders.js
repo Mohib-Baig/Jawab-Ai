@@ -62,7 +62,7 @@ function Orders() {
       <div className="panel" style={{marginTop:'20px'}}>
         <h3>Saare Orders ({orders.length})</h3>
         {orders.map((o) => (
-          <div key={o.id} style={{display:'flex', justifyContent:'space-between', alignItems:'center', padding:'14px 0', borderBottom:'1px solid #e5e7eb'}}>
+          <div key={o.id} style={{display:'flex', justifyContent:'space-between', alignItems:'center', padding:'14px 0', borderBottom:'1px solid #1e293b'}}>
             <div>
               <strong>{o.customer}</strong>
               <p style={{color:'#64748b', margin:'4px 0'}}>{o.product} · Rs {o.amount.toLocaleString()}</p>
@@ -76,7 +76,7 @@ function Orders() {
 <option>Delivered</option>
 </select>
               <button onClick={() => deleteOrder(o.id)}
-                style={{border:0, background:'#fee2e2', color:'#dc2626', padding:'10px 14px', borderRadius:'10px', cursor:'pointer', fontWeight:'700'}}>
+                style={{border:0, background:'#3f1d24', color:'#dc2626', padding:'10px 14px', borderRadius:'10px', cursor:'pointer', fontWeight:'700'}}>
                 Delete
               </button>
             </div>
@@ -88,3 +88,4 @@ function Orders() {
   );
 }
 export default Orders;
+

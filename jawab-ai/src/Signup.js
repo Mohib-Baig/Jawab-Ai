@@ -37,14 +37,14 @@ function Signup({ goLogin }) {
       <form onSubmit={handleSubmit} style={{ background: '#0f1b2d', padding: '40px 36px', borderRadius: '20px', width: '100%', maxWidth: '380px', boxShadow: '0 20px 50px rgba(0,0,0,0.25)' }}>
         <h1 style={{ margin: '0 0 6px', textAlign: 'center', color: '#f1f5f9' }}>💬 Jawab AI</h1>
         <h2 style={{ margin: '0 0 8px', textAlign: 'center', fontSize: '20px' }}>Create Account</h2>
-        <p style={{ margin: '0 0 24px', textAlign: 'center', color: '#65a30d', fontSize: '14px' }}>Apni shop ke liye account banao</p>
+        <p style={{ margin: '0 0 24px', textAlign: 'center', color: '#7dd3fc', fontSize: '14px' }}>Apni shop ke liye account banao</p>
 
         <input style={inputStyle} type="text" placeholder="Shop Name" value={name} onChange={(e) => setName(e.target.value)} required />
         <input style={inputStyle} type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <input style={inputStyle} type="password" placeholder="Password (kam se kam 6 harf)" value={password} onChange={(e) => setPassword(e.target.value)} required />
 
         {error && (
-          <p style={{ background: '#fef2f2', color: '#dc2626', padding: '10px 14px', borderRadius: '8px', fontSize: '14px', marginTop: 0 }}>{error}</p>
+          <p style={{ background: '#2a1218', color: '#dc2626', padding: '10px 14px', borderRadius: '8px', fontSize: '14px', marginTop: 0 }}>{error}</p>
         )}
 
         <button type="submit" disabled={loading} style={{ width: '100%', padding: '14px', border: 'none', borderRadius: '10px', background: '#06b6d4', color: 'white', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer' }}>
@@ -61,3 +61,4 @@ function Signup({ goLogin }) {
 }
 
 export default Signup;
+

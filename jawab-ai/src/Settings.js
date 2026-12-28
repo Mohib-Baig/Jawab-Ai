@@ -32,8 +32,9 @@ localStorage.setItem('autoReply', autoReply ? 'on' : 'off');
   <option value="off">Off</option>
 </select>
       <button className="new-btn" onClick={save}>Save Karo</button>
-      {saved && <p style={{color:'#15803d', fontWeight:'700', marginTop:'14px'}}>✅ Save ho gaya!</p>}
+      {saved && <p style={{color:'#22d3ee', fontWeight:'700', marginTop:'14px'}}>✅ Save ho gaya!</p>}
     </div>
   );
 }
 export default Settings;
+

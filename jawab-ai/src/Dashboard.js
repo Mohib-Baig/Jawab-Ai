@@ -132,7 +132,7 @@ const deleteProduct = async (id) => {
   const btn = { padding: '12px 20px', border: 'none', borderRadius: '8px', background: '#06b6d4', color: 'white', fontSize: '15px', cursor: 'pointer' };
   const card = { background: '#0f1b2d', padding: '24px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.45)', marginBottom: '20px' };
   const row = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid #1e293b' };
-  const del = { border: 'none', background: '#fef2f2', color: '#dc2626', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer' };
+  const del = { border: 'none', background: '#2a1218', color: '#dc2626', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer' };
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', fontFamily: 'Arial, sans-serif', background: '#070d1a' }}>
@@ -150,7 +150,7 @@ const deleteProduct = async (id) => {
           <strong>Free Plan</strong>
           <p style={{ color: '#155e75', fontSize: '13px' }}>{repliesUsed} / 50 replies used</p>
           <div style={{ height: '8px', background: 'rgba(255,255,255,0.25)', borderRadius: '99px' }}>
-            <div style={{ width: Math.min(repliesUsed * 2, 100) + '%', height: '100%', background: '#4ade80', borderRadius: '99px' }}></div>
+            <div style={{ width: Math.min(repliesUsed * 2, 100) + '%', height: '100%', background: '#67e8f9', borderRadius: '99px' }}></div>
           </div>
         </div>
 
@@ -167,14 +167,14 @@ const deleteProduct = async (id) => {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', margin: '24px 0' }}>
               {stats.map((s) => (
                 <div key={s.label} style={{ background: '#0f1b2d', padding: '20px', borderRadius: '14px', borderTop: '4px solid #0891b2', boxShadow: '0 2px 8px rgba(0,0,0,0.45)' }}>
-                  <p style={{ margin: 0, color: '#65a30d', fontSize: '13px' }}>{s.label}</p>
+                  <p style={{ margin: 0, color: '#7dd3fc', fontSize: '13px' }}>{s.label}</p>
                   <h2 style={{ margin: '8px 0 0', color: '#f1f5f9' }}>{s.value}</h2>
                 </div>
               ))}
             </div>
             <div style={card}>
               <h3 style={{ marginTop: 0, color: '#f1f5f9' }}>Recent Orders</h3>
-              {orders.length === 0 && <p style={{ color: '#65a30d' }}>Abhi koi order nahi hai.</p>}
+              {orders.length === 0 && <p style={{ color: '#7dd3fc' }}>Abhi koi order nahi hai.</p>}
               {orders.slice(0, 5).map((o) => (
                 <div key={o.id} style={row}>
                   <span>{o.customer} — {o.product}</span>
@@ -195,7 +195,7 @@ const deleteProduct = async (id) => {
               <button style={btn} onClick={addProduct}>Add Karo</button>
             </div>
             <div style={card}>
-              {products.length === 0 && <p style={{ color: '#65a30d' }}>Abhi koi product nahi hai.</p>}
+              {products.length === 0 && <p style={{ color: '#7dd3fc' }}>Abhi koi product nahi hai.</p>}
               {products.map((p) => (
                 <div key={p.id} style={row}>
                   <span>{p.name}</span>
@@ -218,7 +218,7 @@ const deleteProduct = async (id) => {
               <button style={btn} onClick={addOrder}>Order Add Karo</button>
             </div>
             <div style={card}>
-              {orders.length === 0 && <p style={{ color: '#65a30d' }}>Abhi koi order nahi hai.</p>}
+              {orders.length === 0 && <p style={{ color: '#7dd3fc' }}>Abhi koi order nahi hai.</p>}
               {orders.map((o) => (
                 <div key={o.id} style={row}>
                   <span>{o.customer} — {o.product}</span>
@@ -226,7 +226,7 @@ const deleteProduct = async (id) => {
                     <strong>Rs {o.amount}</strong>
                     <button
                       onClick={() => toggleStatus(o)}
-                      style={{ border: 'none', padding: '7px 14px', borderRadius: '99px', cursor: 'pointer', fontWeight: 'bold', background: o.status === 'Delivered' ? '#1e293b' : '#fef3c7', color: o.status === 'Delivered' ? '#06b6d4' : '#d97706' }}
+                      style={{ border: 'none', padding: '7px 14px', borderRadius: '99px', cursor: 'pointer', fontWeight: 'bold', background: o.status === 'Delivered' ? '#1e293b' : '#33270e', color: o.status === 'Delivered' ? '#06b6d4' : '#d97706' }}
                     >
                       {o.status === 'Delivered' ? '✅ Delivered' : '⏳ Pending'}
                     </button>
@@ -247,7 +247,7 @@ const deleteProduct = async (id) => {
               <button style={btn} onClick={addCustomer}>Add Karo</button>
             </div>
             <div style={card}>
-              {customers.length === 0 && <p style={{ color: '#65a30d' }}>Abhi koi customer nahi hai.</p>}
+              {customers.length === 0 && <p style={{ color: '#7dd3fc' }}>Abhi koi customer nahi hai.</p>}
               {customers.map((c) => (
                 <div key={c.id} style={row}>
                   <span>{c.name}</span>
@@ -265,11 +265,11 @@ const deleteProduct = async (id) => {
             <h1 style={{ color: '#f1f5f9' }}>💬 AI Reply Generator</h1>
             <div style={card}>
   <h3 style={{ marginTop: 0, color: '#f1f5f9' }}>Purani Chats ({chats.length})</h3>
-  {chats.length === 0 && <p style={{ color: '#65a30d' }}>Abhi koi chat save nahi hai.</p>}
+  {chats.length === 0 && <p style={{ color: '#7dd3fc' }}>Abhi koi chat save nahi hai.</p>}
   {chats.map((c) => (
     <div key={c.id} style={row}>
       <span>{c.message}</span>
-      <span style={{ color: '#65a30d', fontSize: '13px' }}>{new Date(c.created_at).toLocaleDateString()}</span>
+      <span style={{ color: '#7dd3fc', fontSize: '13px' }}>{new Date(c.created_at).toLocaleDateString()}</span>
     </div>
   ))}
 </div>
@@ -303,3 +303,4 @@ const deleteProduct = async (id) => {
 }
 
 export default Dashboard;
+

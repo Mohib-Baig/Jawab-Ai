@@ -43,7 +43,7 @@ function Products() {
     width: "100%",
     padding: "12px",
     margin: "6px 0 14px",
-    border: "1px solid #dbe2ea",
+    border: "1px solid #1e3a4c",
     borderRadius: "10px",
     fontSize: "15px",
     boxSizing: "border-box",
@@ -129,3 +129,4 @@ function Products() {
 }
 
 export default Products;
+
