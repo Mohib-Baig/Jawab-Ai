@@ -138,7 +138,7 @@ const deleteProduct = async (id) => {
     <div style={{ display: 'flex', minHeight: '100vh', fontFamily: 'Arial, sans-serif', background: '#070d1a' }}>
       <aside style={{ width: '230px', background: 'linear-gradient(180deg, #0f172a, #082f3a)', color: 'white', padding: '24px 16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
         <h2 style={{ margin: '0 0 4px' }}>💬 Jawab AI</h2>
-        <p style={{ margin: '0 0 20px', color: '#155e75', fontSize: '13px' }}>{shop}</p>
+        <p style={{ margin: '0 0 20px', color: '#7dd3fc', fontSize: '13px' }}>{shop}</p>
 
         {menu.map(([name, icon]) => (
           <button key={name} onClick={() => setPage(name)} style={{ textAlign: 'left', padding: '11px 14px', border: 'none', borderRadius: '8px', background: page === name ? '#0891b2' : 'transparent', color: 'white', fontSize: '15px', cursor: 'pointer' }}>
@@ -148,7 +148,7 @@ const deleteProduct = async (id) => {
 
         <div style={{ marginTop: 'auto', background: 'rgba(255,255,255,0.12)', padding: '16px', borderRadius: '12px' }}>
           <strong>Free Plan</strong>
-          <p style={{ color: '#155e75', fontSize: '13px' }}>{repliesUsed} / 50 replies used</p>
+          <p style={{ color: '#7dd3fc', fontSize: '13px' }}>{repliesUsed} / 50 replies used</p>
           <div style={{ height: '8px', background: 'rgba(255,255,255,0.25)', borderRadius: '99px' }}>
             <div style={{ width: Math.min(repliesUsed * 2, 100) + '%', height: '100%', background: '#67e8f9', borderRadius: '99px' }}></div>
           </div>
@@ -303,4 +303,5 @@ const deleteProduct = async (id) => {
 }
 
 export default Dashboard;
+
 

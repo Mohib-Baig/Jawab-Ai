@@ -5,3 +5,4 @@ const supabaseKey = process.env.REACT_APP_SUPABASE_PUBLISHABLE_KEY;
 
 export const supabase = createClient(supabaseUrl, supabaseKey);
 
+
