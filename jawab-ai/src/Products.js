@@ -75,7 +75,7 @@ function Products() {
         onClick={addProduct}
         style={{
           border: 0,
-          background: "#22c55e",
+          background: "#0891b2",
           color: "white",
           padding: "12px 22px",
           borderRadius: "10px",

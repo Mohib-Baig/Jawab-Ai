@@ -128,27 +128,27 @@ const deleteProduct = async (id) => {
     { label: 'Products', value: products.length },
   ];
 
-  const input = { padding: '12px', border: '1px solid #bbf7d0', borderRadius: '8px', fontSize: '15px', marginRight: '10px', marginBottom: '10px' };
-  const btn = { padding: '12px 20px', border: 'none', borderRadius: '8px', background: '#16a34a', color: 'white', fontSize: '15px', cursor: 'pointer' };
-  const card = { background: 'white', padding: '24px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(22,101,52,0.10)', marginBottom: '20px' };
-  const row = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid #dcfce7' };
+  const input = { padding: '12px', border: '1px solid #155e75', borderRadius: '8px', fontSize: '15px', marginRight: '10px', marginBottom: '10px' };
+  const btn = { padding: '12px 20px', border: 'none', borderRadius: '8px', background: '#06b6d4', color: 'white', fontSize: '15px', cursor: 'pointer' };
+  const card = { background: '#0f1b2d', padding: '24px', borderRadius: '14px', boxShadow: '0 2px 8px rgba(0,0,0,0.45)', marginBottom: '20px' };
+  const row = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: '1px solid #1e293b' };
   const del = { border: 'none', background: '#fef2f2', color: '#dc2626', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer' };
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', fontFamily: 'Arial, sans-serif', background: '#f0fdf4' }}>
-      <aside style={{ width: '230px', background: 'linear-gradient(180deg, #14532d, #166534)', color: 'white', padding: '24px 16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <div style={{ display: 'flex', minHeight: '100vh', fontFamily: 'Arial, sans-serif', background: '#070d1a' }}>
+      <aside style={{ width: '230px', background: 'linear-gradient(180deg, #0f172a, #082f3a)', color: 'white', padding: '24px 16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
         <h2 style={{ margin: '0 0 4px' }}>💬 Jawab AI</h2>
-        <p style={{ margin: '0 0 20px', color: '#bbf7d0', fontSize: '13px' }}>{shop}</p>
+        <p style={{ margin: '0 0 20px', color: '#155e75', fontSize: '13px' }}>{shop}</p>
 
         {menu.map(([name, icon]) => (
-          <button key={name} onClick={() => setPage(name)} style={{ textAlign: 'left', padding: '11px 14px', border: 'none', borderRadius: '8px', background: page === name ? '#22c55e' : 'transparent', color: 'white', fontSize: '15px', cursor: 'pointer' }}>
+          <button key={name} onClick={() => setPage(name)} style={{ textAlign: 'left', padding: '11px 14px', border: 'none', borderRadius: '8px', background: page === name ? '#0891b2' : 'transparent', color: 'white', fontSize: '15px', cursor: 'pointer' }}>
             {icon} {name}
           </button>
         ))}
 
         <div style={{ marginTop: 'auto', background: 'rgba(255,255,255,0.12)', padding: '16px', borderRadius: '12px' }}>
           <strong>Free Plan</strong>
-          <p style={{ color: '#bbf7d0', fontSize: '13px' }}>{repliesUsed} / 50 replies used</p>
+          <p style={{ color: '#155e75', fontSize: '13px' }}>{repliesUsed} / 50 replies used</p>
           <div style={{ height: '8px', background: 'rgba(255,255,255,0.25)', borderRadius: '99px' }}>
             <div style={{ width: Math.min(repliesUsed * 2, 100) + '%', height: '100%', background: '#4ade80', borderRadius: '99px' }}></div>
           </div>
@@ -162,23 +162,23 @@ const deleteProduct = async (id) => {
       <main style={{ flex: 1, padding: '32px' }}>
         {page === 'Dashboard' && (
           <div>
-            <h1 style={{ margin: '0 0 6px', color: '#14532d' }}>Welcome back 👋</h1>
-            <p style={{ color: '#4d7c0f', marginTop: 0 }}>{shop} ka dashboard</p>
+            <h1 style={{ margin: '0 0 6px', color: '#f1f5f9' }}>Welcome back 👋</h1>
+            <p style={{ color: '#94a3b8', marginTop: 0 }}>{shop} ka dashboard</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px', margin: '24px 0' }}>
               {stats.map((s) => (
-                <div key={s.label} style={{ background: 'white', padding: '20px', borderRadius: '14px', borderTop: '4px solid #22c55e', boxShadow: '0 2px 8px rgba(22,101,52,0.10)' }}>
+                <div key={s.label} style={{ background: '#0f1b2d', padding: '20px', borderRadius: '14px', borderTop: '4px solid #0891b2', boxShadow: '0 2px 8px rgba(0,0,0,0.45)' }}>
                   <p style={{ margin: 0, color: '#65a30d', fontSize: '13px' }}>{s.label}</p>
-                  <h2 style={{ margin: '8px 0 0', color: '#14532d' }}>{s.value}</h2>
+                  <h2 style={{ margin: '8px 0 0', color: '#f1f5f9' }}>{s.value}</h2>
                 </div>
               ))}
             </div>
             <div style={card}>
-              <h3 style={{ marginTop: 0, color: '#14532d' }}>Recent Orders</h3>
+              <h3 style={{ marginTop: 0, color: '#f1f5f9' }}>Recent Orders</h3>
               {orders.length === 0 && <p style={{ color: '#65a30d' }}>Abhi koi order nahi hai.</p>}
               {orders.slice(0, 5).map((o) => (
                 <div key={o.id} style={row}>
                   <span>{o.customer} — {o.product}</span>
-                  <span style={{ color: o.status === 'Delivered' ? '#16a34a' : '#d97706', fontWeight: 'bold' }}>{o.status}</span>
+                  <span style={{ color: o.status === 'Delivered' ? '#06b6d4' : '#d97706', fontWeight: 'bold' }}>{o.status}</span>
                   <strong>Rs {o.amount}</strong>
                 </div>
               ))}
@@ -188,7 +188,7 @@ const deleteProduct = async (id) => {
 
         {page === 'Products' && (
           <div>
-            <h1 style={{ color: '#14532d' }}>📦 Products</h1>
+            <h1 style={{ color: '#f1f5f9' }}>📦 Products</h1>
             <div style={card}>
               <input style={input} placeholder="Product ka naam" value={pName} onChange={(e) => setPName(e.target.value)} />
               <input style={input} type="number" placeholder="Price (Rs)" value={pPrice} onChange={(e) => setPPrice(e.target.value)} />
@@ -210,7 +210,7 @@ const deleteProduct = async (id) => {
 
         {page === 'Orders' && (
           <div>
-            <h1 style={{ color: '#14532d' }}>🛒 Orders</h1>
+            <h1 style={{ color: '#f1f5f9' }}>🛒 Orders</h1>
             <div style={card}>
               <input style={input} placeholder="Customer ka naam" value={oCustomer} onChange={(e) => setOCustomer(e.target.value)} />
               <input style={input} placeholder="Product" value={oProduct} onChange={(e) => setOProduct(e.target.value)} />
@@ -226,7 +226,7 @@ const deleteProduct = async (id) => {
                     <strong>Rs {o.amount}</strong>
                     <button
                       onClick={() => toggleStatus(o)}
-                      style={{ border: 'none', padding: '7px 14px', borderRadius: '99px', cursor: 'pointer', fontWeight: 'bold', background: o.status === 'Delivered' ? '#dcfce7' : '#fef3c7', color: o.status === 'Delivered' ? '#16a34a' : '#d97706' }}
+                      style={{ border: 'none', padding: '7px 14px', borderRadius: '99px', cursor: 'pointer', fontWeight: 'bold', background: o.status === 'Delivered' ? '#1e293b' : '#fef3c7', color: o.status === 'Delivered' ? '#06b6d4' : '#d97706' }}
                     >
                       {o.status === 'Delivered' ? '✅ Delivered' : '⏳ Pending'}
                     </button>
@@ -240,7 +240,7 @@ const deleteProduct = async (id) => {
 
         {page === 'Customers' && (
           <div>
-            <h1 style={{ color: '#14532d' }}>👥 Customers</h1>
+            <h1 style={{ color: '#f1f5f9' }}>👥 Customers</h1>
             <div style={card}>
               <input style={input} placeholder="Customer ka naam" value={cName} onChange={(e) => setCName(e.target.value)} />
               <input style={input} placeholder="Phone number" value={cPhone} onChange={(e) => setCPhone(e.target.value)} />
@@ -262,9 +262,9 @@ const deleteProduct = async (id) => {
 
         {page === 'Messages' && (
           <div>
-            <h1 style={{ color: '#14532d' }}>💬 AI Reply Generator</h1>
+            <h1 style={{ color: '#f1f5f9' }}>💬 AI Reply Generator</h1>
             <div style={card}>
-  <h3 style={{ marginTop: 0, color: '#14532d' }}>Purani Chats ({chats.length})</h3>
+  <h3 style={{ marginTop: 0, color: '#f1f5f9' }}>Purani Chats ({chats.length})</h3>
   {chats.length === 0 && <p style={{ color: '#65a30d' }}>Abhi koi chat save nahi hai.</p>}
   {chats.map((c) => (
     <div key={c.id} style={row}>
@@ -274,12 +274,12 @@ const deleteProduct = async (id) => {
   ))}
 </div>
             <div style={card}>
-              <textarea value={customerMsg} onChange={(e) => setCustomerMsg(e.target.value)} placeholder="Customer ka message yahan likho, maslan: Delivery kitne din mein hogi?" rows={3} style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #bbf7d0', fontSize: '15px', boxSizing: 'border-box' }} />
+              <textarea value={customerMsg} onChange={(e) => setCustomerMsg(e.target.value)} placeholder="Customer ka message yahan likho, maslan: Delivery kitne din mein hogi?" rows={3} style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #155e75', fontSize: '15px', boxSizing: 'border-box' }} />
               <button style={{ ...btn, marginTop: '12px' }} onClick={generateReply}>Reply Banao</button>
               {reply && (
-                <div style={{ marginTop: '16px', background: '#f0fdf4', border: '1px solid #bbf7d0', padding: '16px', borderRadius: '10px' }}>
+                <div style={{ marginTop: '16px', background: '#070d1a', border: '1px solid #155e75', padding: '16px', borderRadius: '10px' }}>
                   <p style={{ margin: 0 }}>{reply}</p>
-                  <button onClick={() => navigator.clipboard.writeText(reply)} style={{ marginTop: '10px', padding: '8px 16px', border: 'none', borderRadius: '8px', background: '#14532d', color: 'white', cursor: 'pointer' }}>Copy Karo</button>
+                  <button onClick={() => navigator.clipboard.writeText(reply)} style={{ marginTop: '10px', padding: '8px 16px', border: 'none', borderRadius: '8px', background: '#f1f5f9', color: 'white', cursor: 'pointer' }}>Copy Karo</button>
                   <a href={'https://wa.me/?text=' + encodeURIComponent(reply)} target="_blank" rel="noreferrer" style={{ marginTop: '10px', marginLeft: '10px', display: 'inline-block', padding: '8px 16px', borderRadius: '8px', background: '#25d366', color: 'white', textDecoration: 'none' }}>WhatsApp par Bhejo</a>
                 </div>
               )}
@@ -289,7 +289,7 @@ const deleteProduct = async (id) => {
 
         {page === 'Settings' && (
           <div>
-            <h1 style={{ color: '#14532d' }}>⚙️ Settings</h1>
+            <h1 style={{ color: '#f1f5f9' }}>⚙️ Settings</h1>
             <div style={card}>
               <p style={{ marginTop: 0 }}>Shop ka naam badlo:</p>
               <input style={input} value={newShop} onChange={(e) => setNewShop(e.target.value)} />
