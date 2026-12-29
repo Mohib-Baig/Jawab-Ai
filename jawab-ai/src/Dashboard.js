@@ -13,6 +13,7 @@ function Dashboard({ onLogout }) {
 
   const [pName, setPName] = useState('');
   const [pPrice, setPPrice] = useState('');
+  const [pStock, setPStock] = useState('');
   const [oCustomer, setOCustomer] = useState('');
   const [oProduct, setOProduct] = useState('');
   const [oAmount, setOAmount] = useState('');
@@ -47,8 +48,8 @@ useEffect(() => { loadChats(); loadProducts(); loadOrders(); loadCustomers(); },
 
   const addProduct = () => {
     if (!pName.trim() || !pPrice) return alert('Product ka naam aur price likho');
-    supabase.from('products').insert([{ shop: shop, name: pName, price: Number(pPrice) }]).then(({ error }) => { if (error) console.log(error); else loadProducts(); });
-    setPName(''); setPPrice('');
+    supabase.from('products').insert([{ shop: shop, name: pName, price: Number(pPrice) , stock: Number(pStock) || 0 }]).then(({ error }) => { if (error) console.log(error); else loadProducts(); });
+    setPName(''); setPPrice('');  setPStock('');
   };
 const deleteProduct = async (id) => {
   const { error } = await supabase.from('products').delete().eq('id', id);
@@ -192,6 +193,7 @@ const deleteProduct = async (id) => {
             <div style={card}>
               <input style={input} placeholder="Product ka naam" value={pName} onChange={(e) => setPName(e.target.value)} />
               <input style={input} type="number" placeholder="Price (Rs)" value={pPrice} onChange={(e) => setPPrice(e.target.value)} />
+              <input style={input} type="number" placeholder="Stock" value={pStock} onChange={(e) => setPStock(e.target.value)} />
               <button style={btn} onClick={addProduct}>Add Karo</button>
             </div>
             <div style={card}>
@@ -200,6 +202,7 @@ const deleteProduct = async (id) => {
                 <div key={p.id} style={row}>
                   <span>{p.name}</span>
                   <span><strong>Rs {p.price}</strong>{' '}
+                 Stock: {p.stock ?? 0}{' '}
                     <button style={del} onClick={() => deleteProduct(p.id)}>Delete</button>
                   </span>
                 </div>
