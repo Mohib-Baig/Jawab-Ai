@@ -286,7 +286,7 @@ const deleteProduct = async (id) => {
               {reply && (
                 <div style={{ marginTop: '16px', background: '#070d1a', border: '1px solid #155e75', padding: '16px', borderRadius: '10px' }}>
                   <p style={{ margin: 0 }}>{reply}</p>
-                  <button onClick={() => navigator.clipboard.writeText(reply)} style={{ marginTop: '10px', padding: '8px 16px', border: 'none', borderRadius: '8px', background: '#f1f5f9', color: 'white', cursor: 'pointer' }}>Copy Karo</button>
+                  <button onClick={() => navigator.clipboard.writeText(reply)} style={{ marginTop: '10px', padding: '8px 16px', border: 'none', borderRadius: '8px', background: '#f1f5f9', color: '#111827', cursor: 'pointer' }}>Copy Karo</button>
                   <a href={'https://wa.me/?text=' + encodeURIComponent(reply)} target="_blank" rel="noreferrer" style={{ marginTop: '10px', marginLeft: '10px', display: 'inline-block', padding: '8px 16px', borderRadius: '8px', background: '#25d366', color: 'white', textDecoration: 'none' }}>WhatsApp par Bhejo</a>
                 </div>
               )}
