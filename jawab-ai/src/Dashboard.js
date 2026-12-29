@@ -58,6 +58,10 @@ const deleteProduct = async (id) => {
 };
   const addOrder = () => {
     if (!oCustomer.trim() || !oProduct.trim() || !oAmount) return alert('Customer, product aur amount likho');
+    const prod = products.find((p) => p.name.toLowerCase() === oProduct.trim().toLowerCase());
+    if (prod) {
+      supabase.from('products').update({ stock: Math.max(0, (prod.stock || 0) - 1) }).eq('id', prod.id).then(() => loadProducts());
+      }
     supabase.from('orders').insert([{ shop: shop, customer: oCustomer, product: oProduct, amount: Number(oAmount), status: 'Pending' }]).then(({ error }) => { if (error) { console.log(error); alert('Order save nahi hua: ' + error.message); } else loadOrders(); });
     setOCustomer(''); setOProduct(''); setOAmount('');
   };
