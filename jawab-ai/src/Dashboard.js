@@ -1,10 +1,11 @@
 import React, { useState, useEffect} from 'react';
 import { supabase } from './supaBaseClient';
+import LiveChats from './LiveChats';
+import TrainAI from './TrainAI';
 function Dashboard({ onLogout }) {
   const saved = localStorage.getItem('currentUser') || '';
   let shop = 'My Shop';
   try { shop = JSON.parse(saved).shop || saved || shop; } catch { shop = saved || shop; }
-
   const [page, setPage] = useState('Dashboard');
   const [products, setProducts] = useState(() => JSON.parse(localStorage.getItem('products_' + shop) || '[]'));
   const [orders, setOrders] = useState([]);
@@ -122,7 +123,7 @@ const deleteProduct = async (id) => {
 
   const menu = [
     ['Dashboard', '🏠'], ['Orders', '🛒'], ['Products', '📦'],
-    ['Customers', '👥'], ['Messages', '💬'], ['Settings', '⚙️'],
+    ['Customers', '👥'], ['Messages', '💬'], ['Live Chat', ''], ['Train AI', ''], ['Settings', '⚙️'],
   ];
 
   const revenue = orders.reduce((sum, o) => sum + Number(o.amount), 0);
@@ -266,7 +267,8 @@ const deleteProduct = async (id) => {
             </div>
           </div>
         )}
-
+        {page === 'Live Chat' && <LiveChats />}
+        {page === 'Train AI' && <TrainAI />}
         {page === 'Messages' && (
           <div>
             <h1 style={{ color: '#f1f5f9' }}>💬 AI Reply Generator</h1>
