@@ -19,6 +19,8 @@ function TrainAI() {
       "shopInfo",
       JSON.stringify({ shopName, info })
     );
+    localStorage.setItem('shopName', shopName);
+    localStorage.setItem('trainInfo', info);
     setSaved(true);
   }
 
