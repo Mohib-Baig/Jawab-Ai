@@ -97,7 +97,7 @@ const generateReply = async () => {
   const list = products.length
     ? products.map(p => p.name + ' (Rs ' + p.price + ')').join(', ')
     : 'abhi koi product add nahi hua';
-  const trainText = localStorage.getItem('shopInfo_' + shop) || localStorage.getItem('train_' + shop) || '';
+    const trainText = localStorage.getItem('trainInfo') || '';
   const prompt = 'Tum ' + shop + ' ke customer support assistant ho. Shop ki maloomat: ' + trainText + ' Products: ' + list + ' Customer ka sawal: ' + customerMsg + ' Sirf isi maloomat se Roman Urdu mein mukhtasar jawab do.';
   let text = '';
   try {
