@@ -91,35 +91,34 @@ const deleteProduct = async (id) => {
     if (error) { console.log(error); alert('Delete nahi hua: ' + error.message); return; }
     loadCustomers();
   };
-
-  const generateReply = () => {
-    if (!customerMsg.trim()) return alert('Pehle customer ka message likho');
-    const msg = customerMsg.toLowerCase();
-    const list = products.length
-      ? products.map((p) => p.name + ' (Rs ' + p.price + ')').join(', ')
-      : 'abhi koi product add nahi hua';
-    let text = '';
-
-    if (msg.includes('delivery') || msg.includes('deliver') || msg.includes('kab milega')) {
-      text = 'Assalam o Alaikum! Delivery 2 se 3 din mein ho jati hai aur charges Rs 250 hain. Order ke liye apna naam, address aur number bhej dein.';
-    } else if (msg.includes('price') || msg.includes('qeemat') || msg.includes('rate') || msg.includes('kitne ka')) {
-      text = 'Assalam o Alaikum! Hamari products aur prices ye hain: ' + list + '. Konsi product chahiye aap ko?';
-    } else if (msg.includes('discount') || msg.includes('offer') || msg.includes('kam karo')) {
-      text = 'Assalam o Alaikum! Prices pehle hi boht munasib rakhi hain: ' + list + '. 2 ya zyada products par delivery free kar dein ge.';
-    } else if (msg.includes('order') || msg.includes('chahiye') || msg.includes('book')) {
-      text = 'Assalam o Alaikum! Zaroor, order confirm karne ke liye apna naam, mukammal address aur phone number bhej dein. Payment cash on delivery hai.';
-    } else if (msg.includes('available') || msg.includes('stock') || msg.includes('hai kya')) {
-      text = 'Assalam o Alaikum! Ji haan, available hai. Hamari products: ' + list + '. Order karna ho to bata dein.';
-    } else {
-      text = 'Assalam o Alaikum! ' + shop + ' se rabta karne ka shukriya. Hamari products: ' + list + '. Koi sawal ho to pooch lein.';
-    }
-
-    setReply(text);
-    supabase.from('chats').insert([{ customer_name: shop, message: customerMsg, reply: text }]).then(({ error }) => {if (error) console.log(error); else loadChats();  });
-    const n = repliesUsed + 1;
-    setRepliesUsed(n);
-    localStorage.setItem('replies_' + shop, n);
-  };
+const generateReply = async () => {
+  if (!customerMsg.trim()) return alert('Pehle customer ka message likho');
+  setReply('AI soch raha hai...');
+  const list = products.length
+    ? products.map(p => p.name + ' (Rs ' + p.price + ')').join(', ')
+    : 'abhi koi product add nahi hua';
+  const trainText = localStorage.getItem('shopInfo_' + shop) || localStorage.getItem('train_' + shop) || '';
+  const prompt = 'Tum ' + shop + ' ke customer support assistant ho. Shop ki maloomat: ' + trainText + ' Products: ' + list + ' Customer ka sawal: ' + customerMsg + ' Sirf isi maloomat se Roman Urdu mein mukhtasar jawab do.';
+  let text = '';
+  try {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + process.env.REACT_APP_GEMINI_API_KEY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    text = data.candidates[0].content.parts[0].text;
+  } catch (e) {
+    console.error('AI reply error:', e);
+    text = 'Assalam o Alaikum! Hamari products aur prices ye hain: ' + list;
+  }
+  setReply(text);
+  supabase.from('chats').insert([{ customer_name: shop, message: customerMsg, reply: text }]).then(({ error }) => { if (error) console.log(error); else loadChats(); });
+  const n = repliesUsed + 1;
+  setRepliesUsed(n);
+  localStorage.setItem('replies_' + shop, n);
+};
 
   const menu = [
     ['Dashboard', '🏠'], ['Orders', '🛒'], ['Products', '📦'],
