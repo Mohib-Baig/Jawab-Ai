@@ -22,6 +22,7 @@ function Dashboard({ onLogout }) {
   const [cPhone, setCPhone] = useState('');
   const [customerMsg, setCustomerMsg] = useState('');
   const [reply, setReply] = useState('');
+  const [history, setHistory] = useState([]);
   const [newShop, setNewShop] = useState(shop);
   const [chats, setChats] = useState([]);
 const loadChats = async () => {
@@ -98,7 +99,8 @@ const generateReply = async () => {
     ? products.map(p => p.name + ' (Rs ' + p.price + ')').join(', ')
     : 'abhi koi product add nahi hua';
     const trainText = localStorage.getItem('trainInfo') || '';
-  const prompt = 'Tum ' + shop + ' ke customer support assistant ho. Shop ki maloomat: ' + trainText + ' Products: ' + list + ' Customer ka sawal: ' + customerMsg + ' Sirf isi maloomat se Roman Urdu mein mukhtasar jawab do.';
+    const historyText = history.map(h => (h.from === 'customer' ? 'Customer: ' : 'Shop: ') + h.text).join('\n');
+        const prompt = 'Tum ' + shop + ' ke customer support assistant ho. Shop ki maloomat: ' + trainText + ' Products: ' + list + ' Pichli chat: ' + historyText + ' Customer ka naya message: "' + customerMsg + '" Pichli chat ko yaad rakh kar sirf reply likho, koi extra baat nahi.';
   let text = '';
   try {
     const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + process.env.REACT_APP_GEMINI_API_KEY, {
@@ -114,6 +116,8 @@ const generateReply = async () => {
     text = 'Assalam o Alaikum! Hamari products aur prices ye hain: ' + list;
   }
   setReply(text);
+      setHistory([...history, { from: 'customer', text: customerMsg }, { from: 'shop', text: text }]);
+    setCustomerMsg('');
   supabase.from('chats').insert([{ customer_name: shop, message: customerMsg, reply: text }]).then(({ error }) => { if (error) console.log(error); else loadChats(); });
   const n = repliesUsed + 1;
   setRepliesUsed(n);
