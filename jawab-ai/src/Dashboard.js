@@ -284,7 +284,7 @@ const generateReply = async () => {
   <h3 style={{ marginTop: 0, color: '#f1f5f9' }}>Purani Chats ({chats.length})</h3>
         <button onClick={clearChats} style={{ background: '#dc2626', color: 'white', border: 'none', padding: '8px 14px', borderRadius: '8px', marginBottom: '12px', cursor: 'pointer' }}>Chats saaf karo</button>
   {chats.length === 0 && <p style={{ color: '#7dd3fc' }}>Abhi koi chat save nahi hai.</p>}
-  {chats.map((c) => (
+  {chats.slice(-10).map((c) => (
     <div key={c.id} style={row}>
       <span>{c.message}</span>
       <span style={{ color: '#7dd3fc', fontSize: '13px' }}>{new Date(c.created_at).toLocaleDateString()}</span>
