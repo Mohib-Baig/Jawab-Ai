@@ -29,6 +29,11 @@ const loadChats = async () => {
   const { data } = await supabase.from('chats').select('*').eq('customer_name', shop).order('created_at', { ascending: false });
   if (data) setChats(data);
 };
+    const clearChats = async () => {
+    await supabase.from('chats').delete().eq('customer_name', shop);
+    setChats([]);
+    setHistory([]);
+  };
 const loadProducts = async () => {
   const { data } = await supabase.from('products').select('*').eq('shop', shop).order('created_at', { ascending: false });
   if (data) setProducts(data);
@@ -277,6 +282,7 @@ const generateReply = async () => {
             <h1 style={{ color: '#f1f5f9' }}>💬 AI Reply Generator</h1>
             <div style={card}>
   <h3 style={{ marginTop: 0, color: '#f1f5f9' }}>Purani Chats ({chats.length})</h3>
+        <button onClick={clearChats} style={{ background: '#dc2626', color: 'white', border: 'none', padding: '8px 14px', borderRadius: '8px', marginBottom: '12px', cursor: 'pointer' }}>Chats saaf karo</button>
   {chats.length === 0 && <p style={{ color: '#7dd3fc' }}>Abhi koi chat save nahi hai.</p>}
   {chats.map((c) => (
     <div key={c.id} style={row}>
