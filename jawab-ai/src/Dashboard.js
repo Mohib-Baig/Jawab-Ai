@@ -86,34 +86,36 @@ const deleteProduct = async (id) => {
     loadCustomers();
   };
 
-  const generateReply = () => {
-    if (!customerMsg.trim()) return alert('Pehle customer ka message likho');
-    const msg = customerMsg.toLowerCase();
-    const list = products.length
-      ? products.map((p) => p.name + ' (Rs ' + p.price + ')').join(', ')
-      : 'abhi koi product add nahi hua';
-    let text = '';
-
-    if (msg.includes('delivery') || msg.includes('deliver') || msg.includes('kab milega')) {
-      text = 'Assalam o Alaikum! Delivery 2 se 3 din mein ho jati hai aur charges Rs 250 hain. Order ke liye apna naam, address aur number bhej dein.';
-    } else if (msg.includes('price') || msg.includes('qeemat') || msg.includes('rate') || msg.includes('kitne ka')) {
-      text = 'Assalam o Alaikum! Hamari products aur prices ye hain: ' + list + '. Konsi product chahiye aap ko?';
-    } else if (msg.includes('discount') || msg.includes('offer') || msg.includes('kam karo')) {
-      text = 'Assalam o Alaikum! Prices pehle hi boht munasib rakhi hain: ' + list + '. 2 ya zyada products par delivery free kar dein ge.';
-    } else if (msg.includes('order') || msg.includes('chahiye') || msg.includes('book')) {
-      text = 'Assalam o Alaikum! Zaroor, order confirm karne ke liye apna naam, mukammal address aur phone number bhej dein. Payment cash on delivery hai.';
-    } else if (msg.includes('available') || msg.includes('stock') || msg.includes('hai kya')) {
-      text = 'Assalam o Alaikum! Ji haan, available hai. Hamari products: ' + list + '. Order karna ho to bata dein.';
+  const generateReply = async () => {
+  if (!customerMsg.trim()) return;
+  setReply('Jawab ban raha hai...');
+  const list = products.map(p => p.name + ' - Rs ' + p.price + ' - Stock ' + p.stock).join('\n');
+  const prompt = 'Tum ' + shop + ' dukaan ke WhatsApp assistant ho. Customer ki zubaan mein jawab do, Roman Urdu mein likhe to Roman Urdu mein. Jawab chota rakho, 2-3 line. Sirf usi product ki baat karo jo customer ne poocha hai, saari list mat bhejo. Jo cheez list mein nahi, us ki price khud se mat banao, keh do ke maloom kar ke batate hain.\n\nProducts:\n' + list + '\n\nCustomer ka message: ' + customerMsg;
+  let text = 'Maazrat, abhi jawab nahi ban saka. Thori dair baad phir try karein.';
+  try {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + process.env.REACT_APP_GEMINI_API_KEY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { maxOutputTokens: 2000 }
+      })
+    });
+    const data = await res.json();
+    if (data.candidates && data.candidates[0]) {
+      text = data.candidates[0].content.parts.map(p => p.text).join('');
     } else {
-      text = 'Assalam o Alaikum! ' + shop + ' se rabta karne ka shukriya. Hamari products: ' + list + '. Koi sawal ho to pooch lein.';
+      console.log(data);
     }
-
-    setReply(text);
-    supabase.from('chats').insert([{ customer_name: shop, message: customerMsg, reply: text }]).then(({ error }) => {if (error) console.log(error); else loadChats();  });
-    const n = repliesUsed + 1;
-    setRepliesUsed(n);
-    localStorage.setItem('replies_' + shop, n);
-  };
+  } catch (e) {
+    console.log(e);
+  }
+  setReply(text);
+  supabase.from('chats').insert([{ customer_name: shop, message: customerMsg, reply: text }]).then(({ error }) => { if (error) console.log(error); else loadChats(); });
+  const n = repliesUsed + 1;
+  setRepliesUsed(n);
+  localStorage.setItem('replies_' + shop, n);
+};
 
   const menu = [
     ['Dashboard', '🏠'], ['Orders', '🛒'], ['Products', '📦'],
@@ -280,7 +282,7 @@ const deleteProduct = async (id) => {
                 <div style={{ marginTop: '16px', background: '#070d1a', border: '1px solid #155e75', padding: '16px', borderRadius: '10px' }}>
                   <p style={{ margin: 0 }}>{reply}</p>
                   <button onClick={() => navigator.clipboard.writeText(reply)} style={{ marginTop: '10px', padding: '8px 16px', border: 'none', borderRadius: '8px', background: '#f1f5f9', color: 'white', cursor: 'pointer' }}>Copy Karo</button>
-                  <a href={'https://wa.me/?text=' + encodeURIComponent(reply)} target="_blank" rel="noreferrer" style={{ marginTop: '10px', marginLeft: '10px', display: 'inline-block', padding: '8px 16px', borderRadius: '8px', background: '#25d366', color: 'white', textDecoration: 'none' }}>WhatsApp par Bhejo</a>
+                  <a href={'https://wa.me/' + (localStorage.getItem('bizPhone') || '').replace(/\D/g, '').replace(/^0/, '92') + '?text=' + encodeURIComponent(reply)} target="_blank" rel="noreferrer" style={{ marginTop: '10px', marginLeft: '10px', display: 'inline-block', padding: '8px 16px', borderRadius: '8px', background: '#25d366', color: 'white', textDecoration: 'none' }}>WhatsApp par Bhejo</a>
                 </div>
               )}
             </div>
@@ -292,6 +294,8 @@ const deleteProduct = async (id) => {
             <h1 style={{ color: '#f1f5f9' }}>⚙️ Settings</h1>
             <div style={card}>
               <p style={{ marginTop: 0 }}>Shop ka naam badlo:</p>
+              <p>WhatsApp number:</p>
+<input style={input} placeholder="03xx xxxxxxx" defaultValue={localStorage.getItem('bizPhone') || ''} onChange={(e) => localStorage.setItem('bizPhone', e.target.value)} />
               <input style={input} value={newShop} onChange={(e) => setNewShop(e.target.value)} />
               <button style={btn} onClick={async () => { const { error } = await supabase.auth.updateUser({ data: { shop: newShop.trim() } }); if (error) { alert('Naam save nahi hua: ' + error.message); return; } localStorage.setItem('currentUser', newShop.trim()); window.location.reload(); }}>Save Karo</button>
             </div>
