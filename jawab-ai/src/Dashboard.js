@@ -159,8 +159,16 @@ const generateReply = async () => {
             {icon} {name}
           </button>
         ))}
-
-        <div style={{ marginTop: 'auto', background: 'rgba(255,255,255,0.12)', padding: '16px', borderRadius: '12px' }}>
+         <button
+  onClick={() => window.open('https://developers.facebook.com/apps', '_blank')}
+  style={{ width: '100%', padding: '13px', border: 'none', borderRadius: '10px', background: '#25d366', color: 'white', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer', marginTop: 'auto' }}
+>
+  💬 WhatsApp Joro
+</button>
+<p style={{ margin: '0', color: '#bbf7d0', fontSize: '12px', textAlign: 'center' }}>
+  Abhi WhatsApp jura hua nahi hai
+</p>
+        <div style={{ marginTop: '12px', background: 'rgba(255,255,255,0.12)', padding: '16px', borderRadius: '12px' }}>
           <strong>Free Plan</strong>
           <p style={{ color: '#7dd3fc', fontSize: '13px' }}>{repliesUsed} / 50 replies used</p>
           <div style={{ height: '8px', background: 'rgba(255,255,255,0.25)', borderRadius: '99px' }}>
