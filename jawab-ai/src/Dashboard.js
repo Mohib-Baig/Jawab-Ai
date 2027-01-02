@@ -1,10 +1,11 @@
 import React, { useState, useEffect} from 'react';
 import { supabase } from './supaBaseClient';
+import LiveChats from './LiveChats';
+import TrainAI from './TrainAI';
 function Dashboard({ onLogout }) {
   const saved = localStorage.getItem('currentUser') || '';
   let shop = 'My Shop';
   try { shop = JSON.parse(saved).shop || saved || shop; } catch { shop = saved || shop; }
-
   const [page, setPage] = useState('Dashboard');
   const [products, setProducts] = useState(() => JSON.parse(localStorage.getItem('products_' + shop) || '[]'));
   const [orders, setOrders] = useState([]);
@@ -13,6 +14,7 @@ function Dashboard({ onLogout }) {
 
   const [pName, setPName] = useState('');
   const [pPrice, setPPrice] = useState('');
+  const [pStock, setPStock] = useState('');
   const [oCustomer, setOCustomer] = useState('');
   const [oProduct, setOProduct] = useState('');
   const [oAmount, setOAmount] = useState('');
@@ -20,12 +22,18 @@ function Dashboard({ onLogout }) {
   const [cPhone, setCPhone] = useState('');
   const [customerMsg, setCustomerMsg] = useState('');
   const [reply, setReply] = useState('');
+  const [history, setHistory] = useState([]);
   const [newShop, setNewShop] = useState(shop);
   const [chats, setChats] = useState([]);
 const loadChats = async () => {
   const { data } = await supabase.from('chats').select('*').eq('customer_name', shop).order('created_at', { ascending: false });
   if (data) setChats(data);
 };
+    const clearChats = async () => {
+    await supabase.from('chats').delete().eq('customer_name', shop);
+    setChats([]);
+    setHistory([]);
+  };
 const loadProducts = async () => {
   const { data } = await supabase.from('products').select('*').eq('shop', shop).order('created_at', { ascending: false });
   if (data) setProducts(data);
@@ -47,8 +55,8 @@ useEffect(() => { loadChats(); loadProducts(); loadOrders(); loadCustomers(); },
 
   const addProduct = () => {
     if (!pName.trim() || !pPrice) return alert('Product ka naam aur price likho');
-    supabase.from('products').insert([{ shop: shop, name: pName, price: Number(pPrice) }]).then(({ error }) => { if (error) console.log(error); else loadProducts(); });
-    setPName(''); setPPrice('');
+    supabase.from('products').insert([{ shop: shop, name: pName, price: Number(pPrice) , stock: Number(pStock) || 0 }]).then(({ error }) => { if (error) console.log(error); else loadProducts(); });
+    setPName(''); setPPrice('');  setPStock('');
   };
 const deleteProduct = async (id) => {
   const { error } = await supabase.from('products').delete().eq('id', id);
@@ -56,11 +64,30 @@ const deleteProduct = async (id) => {
   loadProducts();
 };
   const addOrder = () => {
-    if (!oCustomer.trim() || !oProduct.trim() || !oAmount) return alert('Customer, product aur amount likho');
-    supabase.from('orders').insert([{ shop: shop, customer: oCustomer, product: oProduct, amount: Number(oAmount), status: 'Pending' }]).then(({ error }) => { if (error) { console.log(error); alert('Order save nahi hua: ' + error.message); } else loadOrders(); });
-    setOCustomer(''); setOProduct(''); setOAmount('');
-  };
+  if (!oCustomer.trim() || !oProduct.trim() || !oAmount) return alert('Customer, product aur amount likho');
 
+  const item = products.find(
+    (p) => p.name.trim().toLowerCase() === oProduct.trim().toLowerCase()
+  );
+
+  if (!item) return alert('Ye product Products page mein nahi mila. Naam bilkul waisa hi likho jaisa wahan hai.');
+
+  const currentStock = Number(item.stock ?? item.quantity ?? item.qty ?? 0);
+  if (currentStock <= 0) return alert('Is product ka stock khatam hai, order add nahi hoga.');
+
+  const updatedProducts = products.map((p) => {
+    if (p.id !== item.id) return p;
+    const updated = { ...p };
+    if ('quantity' in p) updated.quantity = currentStock - 1;
+    else if ('qty' in p) updated.qty = currentStock - 1;
+    else updated.stock = currentStock - 1;
+    return updated;
+  });
+
+  save('products', updatedProducts, setProducts);
+  save('orders', [{ id: Date.now(), customer: oCustomer, product: oProduct, amount: Number(oAmount), status: 'Pending' }], setOrders);
+  setOCustomer(''); setOProduct(''); setOAmount('');
+};
   const toggleStatus = async (order) => {
     const naya = order.status === 'Pending' ? 'Delivered' : 'Pending';
     const { error } = await supabase.from('orders').update({ status: naya }).eq('id', order.id);
@@ -119,7 +146,7 @@ const deleteProduct = async (id) => {
 
   const menu = [
     ['Dashboard', '🏠'], ['Orders', '🛒'], ['Products', '📦'],
-    ['Customers', '👥'], ['Messages', '💬'], ['Settings', '⚙️'],
+    ['Customers', '👥'], ['Messages', '💬'], ['Train AI', ''],
   ];
 
   const revenue = orders.reduce((sum, o) => sum + Number(o.amount), 0);
@@ -147,8 +174,16 @@ const deleteProduct = async (id) => {
             {icon} {name}
           </button>
         ))}
-
-        <div style={{ marginTop: 'auto', background: 'rgba(255,255,255,0.12)', padding: '16px', borderRadius: '12px' }}>
+         <button
+  onClick={() => window.open('https://developers.facebook.com/apps', '_blank')}
+  style={{ width: '100%', padding: '13px', border: 'none', borderRadius: '10px', background: '#25d366', color: 'white', fontSize: '15px', fontWeight: 'bold', cursor: 'pointer', marginTop: 'auto' }}
+>
+  💬 WhatsApp Joro
+</button>
+<p style={{ margin: '0', color: '#bbf7d0', fontSize: '12px', textAlign: 'center' }}>
+  Abhi WhatsApp jura hua nahi hai
+</p>
+        <div style={{ marginTop: '12px', background: 'rgba(255,255,255,0.12)', padding: '16px', borderRadius: '12px' }}>
           <strong>Free Plan</strong>
           <p style={{ color: '#7dd3fc', fontSize: '13px' }}>{repliesUsed} / 50 replies used</p>
           <div style={{ height: '8px', background: 'rgba(255,255,255,0.25)', borderRadius: '99px' }}>
@@ -194,6 +229,7 @@ const deleteProduct = async (id) => {
             <div style={card}>
               <input style={input} placeholder="Product ka naam" value={pName} onChange={(e) => setPName(e.target.value)} />
               <input style={input} type="number" placeholder="Price (Rs)" value={pPrice} onChange={(e) => setPPrice(e.target.value)} />
+              <input style={input} type="number" placeholder="Stock" value={pStock} onChange={(e) => setPStock(e.target.value)} />
               <button style={btn} onClick={addProduct}>Add Karo</button>
             </div>
             <div style={card}>
@@ -202,6 +238,7 @@ const deleteProduct = async (id) => {
                 <div key={p.id} style={row}>
                   <span>{p.name}</span>
                   <span><strong>Rs {p.price}</strong>{' '}
+                 Stock: {p.stock ?? 0}{' '}
                     <button style={del} onClick={() => deleteProduct(p.id)}>Delete</button>
                   </span>
                 </div>
@@ -261,14 +298,16 @@ const deleteProduct = async (id) => {
             </div>
           </div>
         )}
-
+        {page === 'Live Chat' && <LiveChats />}
+        {page === 'Train AI' && <TrainAI />}
         {page === 'Messages' && (
           <div>
             <h1 style={{ color: '#f1f5f9' }}>💬 AI Reply Generator</h1>
             <div style={card}>
   <h3 style={{ marginTop: 0, color: '#f1f5f9' }}>Purani Chats ({chats.length})</h3>
+        <button onClick={clearChats} style={{ background: '#dc2626', color: 'white', border: 'none', padding: '8px 14px', borderRadius: '8px', marginBottom: '12px', cursor: 'pointer' }}>Chats saaf karo</button>
   {chats.length === 0 && <p style={{ color: '#7dd3fc' }}>Abhi koi chat save nahi hai.</p>}
-  {chats.map((c) => (
+  {chats.slice(-10).map((c) => (
     <div key={c.id} style={row}>
       <span>{c.message}</span>
       <span style={{ color: '#7dd3fc', fontSize: '13px' }}>{new Date(c.created_at).toLocaleDateString()}</span>
