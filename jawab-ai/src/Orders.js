@@ -19,10 +19,41 @@ function Orders() {
   }
 
   function addOrder() {
-    if (!customer.trim() || !product.trim() || !amount) {
-      alert('Customer, product aur amount teeno likho');
-      return;
-    }
+  if (!customer.trim() || !product.trim() || !amount) return;
+const keys = Object.keys(localStorage)
+  .filter((k) => k === 'products' || k.startsWith('products_'))
+  .sort((a, b) => (b.startsWith('products_') ? 1 : 0) - (a.startsWith('products_') ? 1 : 0));
+let foundKey = null;
+let savedProducts = [];
+let item = null;
+for (const key of keys) {
+  const list = JSON.parse(localStorage.getItem(key) || '[]');
+  const match = list.find(
+    (p) => p.name && p.name.trim().toLowerCase() === product.trim().toLowerCase()
+  );
+  if (match) {
+    foundKey = key;
+    savedProducts = list;
+    item = match;
+    break;
+  }
+}
+
+if (!item) return alert('Ye product Products page mein nahi mila. Naam bilkul waisa hi likho jaisa wahan hai.');
+if (Number(item.stock) <= 0) return alert('Is product ka stock khatam hai, order add nahi hoga.');
+
+const updatedProducts = savedProducts.map((p) =>
+  p.id === item.id ? { ...p, stock: Number(p.stock) - 1 } : p
+);
+localStorage.setItem(foundKey, JSON.stringify(updatedProducts));
+  localStorage.setItem("products", JSON.stringify(updatedProducts));
+
+  const newOrder = { id: Date.now(), customer, product, amount: Number(amount), status: "Pending" };
+  const updated = [newOrder, ...orders];
+  setOrders(updated);
+  localStorage.setItem("orders", JSON.stringify(updated));
+  setCustomer(""); setProduct(""); setAmount("");
+}
     save([...orders, {
       id: Date.now(),
       customer: customer,
@@ -86,7 +117,6 @@ function Orders() {
       </div>
     </div>
   );
-}
 export default Orders;
 
 
