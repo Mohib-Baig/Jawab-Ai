@@ -83,7 +83,7 @@ const deleteProduct = async (id) => {
     else updated.stock = currentStock - 1;
     return updated;
   });
-
+const save = (key, value) => { localStorage.setItem(key, JSON.stringify(value)); };
   save('products', updatedProducts, setProducts);
   save('orders', [{ id: Date.now(), customer: oCustomer, product: oProduct, amount: Number(oAmount), status: 'Pending' }], setOrders);
   setOCustomer(''); setOProduct(''); setOAmount('');
