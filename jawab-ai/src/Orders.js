@@ -17,24 +17,59 @@ function Orders() {
     setOrders(list);
     localStorage.setItem('orders', JSON.stringify(list));
   }
-
-  function addOrder() {
-    if (!customer.trim() || !product.trim() || !amount) {
-      alert('Customer, product aur amount teeno likho');
-      return;
-    }
-    save([...orders, {
-      id: Date.now(),
-      customer: customer,
-      product: product,
-      amount: Number(amount),
-      status: 'Pending'
-    }]);
-    setCustomer('');
-    setProduct('');
-    setAmount('');
+function addOrder() {
+  if (!customer.trim() || !product.trim() || !amount) {
+    alert('Customer, product aur amount teeno likho');
+    return;
   }
 
+  const keys = Object.keys(localStorage).filter(
+    (k) => k === 'products' || k.startsWith('products_')
+  );
+
+  let foundKey = null;
+  let savedProducts = [];
+  let item = null;
+
+  for (const key of keys) {
+    const list = JSON.parse(localStorage.getItem(key) || '[]');
+    const match = list.find(
+      (p) => p.name && p.name.trim().toLowerCase() === product.trim().toLowerCase()
+    );
+    if (match) {
+      foundKey = key;
+      savedProducts = list;
+      item = match;
+      break;
+    }
+  }
+
+  if (!item) {
+    alert('Ye product Products page mein nahi mila. Naam bilkul waisa hi likho jaisa wahan hai.');
+    return;
+  }
+
+  if (Number(item.stock) <= 0) {
+    alert('Is product ka stock khatam hai, order add nahi hoga.');
+    return;
+  }
+
+  const updatedProducts = savedProducts.map((p) =>
+    p.id === item.id ? { ...p, stock: Number(p.stock) - 1 } : p
+  );
+  localStorage.setItem(foundKey, JSON.stringify(updatedProducts));
+
+  save([...orders, {
+    id: Date.now(),
+    customer: customer,
+    product: product,
+    amount: Number(amount),
+    status: 'Pending'
+  }]);
+  setCustomer('');
+  setProduct('');
+  setAmount('');
+}
   function changeStatus(id, status) {
     save(orders.map((o) => o.id === id ? { ...o, status: status } : o));
   }
