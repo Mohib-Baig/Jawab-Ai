@@ -64,15 +64,30 @@ const deleteProduct = async (id) => {
   loadProducts();
 };
   const addOrder = () => {
-    if (!oCustomer.trim() || !oProduct.trim() || !oAmount) return alert('Customer, product aur amount likho');
-    const prod = products.find((p) => p.name.toLowerCase() === oProduct.trim().toLowerCase());
-    if (prod) {
-      supabase.from('products').update({ stock: Math.max(0, (prod.stock || 0) - 1) }).eq('id', prod.id).then(() => loadProducts());
-      }
-    supabase.from('orders').insert([{ shop: shop, customer: oCustomer, product: oProduct, amount: Number(oAmount), status: 'Pending' }]).then(({ error }) => { if (error) { console.log(error); alert('Order save nahi hua: ' + error.message); } else loadOrders(); });
-    setOCustomer(''); setOProduct(''); setOAmount('');
-  };
+  if (!oCustomer.trim() || !oProduct.trim() || !oAmount) return alert('Customer, product aur amount likho');
 
+  const item = products.find(
+    (p) => p.name.trim().toLowerCase() === oProduct.trim().toLowerCase()
+  );
+
+  if (!item) return alert('Ye product Products page mein nahi mila. Naam bilkul waisa hi likho jaisa wahan hai.');
+
+  const currentStock = Number(item.stock ?? item.quantity ?? item.qty ?? 0);
+  if (currentStock <= 0) return alert('Is product ka stock khatam hai, order add nahi hoga.');
+
+  const updatedProducts = products.map((p) => {
+    if (p.id !== item.id) return p;
+    const updated = { ...p };
+    if ('quantity' in p) updated.quantity = currentStock - 1;
+    else if ('qty' in p) updated.qty = currentStock - 1;
+    else updated.stock = currentStock - 1;
+    return updated;
+  });
+
+  save('products', updatedProducts, setProducts);
+  save('orders', [{ id: Date.now(), customer: oCustomer, product: oProduct, amount: Number(oAmount), status: 'Pending' }], setOrders);
+  setOCustomer(''); setOProduct(''); setOAmount('');
+};
   const toggleStatus = async (order) => {
     const naya = order.status === 'Pending' ? 'Delivered' : 'Pending';
     const { error } = await supabase.from('orders').update({ status: naya }).eq('id', order.id);
