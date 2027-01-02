@@ -131,7 +131,7 @@ const generateReply = async () => {
 
   const menu = [
     ['Dashboard', '🏠'], ['Orders', '🛒'], ['Products', '📦'],
-    ['Customers', '👥'], ['Messages', '💬'], ['Live Chat', ''], ['Train AI', ''], ['Settings', '⚙️'],
+    ['Customers', '👥'], ['Messages', '💬'], ['Live Chat', ''], ['Train AI', ''],
   ];
 
   const revenue = orders.reduce((sum, o) => sum + Number(o.amount), 0);
