@@ -294,9 +294,9 @@ const deleteProduct = async (id) => {
             <h1 style={{ color: '#f1f5f9' }}>⚙️ Settings</h1>
             <div style={card}>
               <p style={{ marginTop: 0 }}>Shop ka naam badlo:</p>
+               <input style={input} value={newShop} onChange={(e) => setNewShop(e.target.value)} />
               <p>WhatsApp number:</p>
 <input style={input} placeholder="03xx xxxxxxx" defaultValue={localStorage.getItem('bizPhone') || ''} onChange={(e) => localStorage.setItem('bizPhone', e.target.value)} />
-              <input style={input} value={newShop} onChange={(e) => setNewShop(e.target.value)} />
               <button style={btn} onClick={async () => { const { error } = await supabase.auth.updateUser({ data: { shop: newShop.trim() } }); if (error) { alert('Naam save nahi hua: ' + error.message); return; } localStorage.setItem('currentUser', newShop.trim()); window.location.reload(); }}>Save Karo</button>
             </div>
           </div>
